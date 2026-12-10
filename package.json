@@ -1,0 +1,41 @@
+{
+  "name": "local-agent-app",
+  "version": "1.0.0",
+  "description": "Local AI agent chat app powered by Ollama (Qwen 2.5) with approval-gated file and shell tools",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.dexin.localagent",
+    "productName": "LocalAI beta 1.0.0",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "allowScripts": {
+    "electron@31.7.7": true
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@e965/xlsx": "^0.20.3",
+    "docx": "^9.16.2",
+    "docx-preview": "^0.4.1",
+    "mammoth": "^1.13.1",
+    "pdf-parse": "^1.1.4",
+    "pdfjs-dist": "^4.10.38",
+    "three": "^0.187.0"
+  }
+}

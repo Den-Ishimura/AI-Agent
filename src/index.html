@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:34191; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' http://127.0.0.1:34191; frame-src 'self' https: http://127.0.0.1:34191" />
+<title>LocalAI beta 1.0.0</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<iframe id="ambientFrame" src="glitch-background/index.html" title="Analog glitch background effects" aria-hidden="true" tabindex="-1"></iframe>
+<div id="ambientShade" aria-hidden="true"></div>
+<header class="window-titlebar">
+  <div class="titlebar-navigation">
+    <button type="button" class="titlebar-icon" id="titlebarBack" title="Back" aria-label="Back">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.8 3.2 5 8l4.8 4.8M5.2 8H13" /></svg>
+    </button>
+    <button type="button" class="titlebar-icon" id="titlebarForward" title="Forward" aria-label="Forward">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6.2 3.2 4.8 4.8-4.8 4.8M10.8 8H3" /></svg>
+    </button>
+    <button type="button" class="titlebar-icon" id="titlebarSidebar" title="Toggle chat sidebar" aria-label="Toggle chat sidebar" aria-pressed="true">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5" /><path d="M6 3v10" /></svg>
+    </button>
+    <button type="button" class="titlebar-icon" id="themeToggle" title="Switch to light mode" aria-label="Switch to light mode" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.3m0 10.4v1.3M1.5 8h1.3m10.4 0h1.3M3.4 3.4l.9.9m7.4 7.4.9.9m0-9.2-.9.9m-7.4 7.4-.9.9" /></svg>
+    </button>
+  </div>
+  <nav class="titlebar-menus" aria-label="Application menu">
+    <button type="button" class="titlebar-menu" data-menu="File">File</button>
+    <button type="button" class="titlebar-menu" data-menu="Edit">Edit</button>
+    <button type="button" class="titlebar-menu" data-menu="View">View</button>
+    <button type="button" class="titlebar-menu" data-menu="Help">Help</button>
+  </nav>
+</header>
+<div class="app">
+  <nav class="rail" id="rail">
+    <button class="rail-btn active" id="railHome" title="Chats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.7 12 3l9 7.7v9a1.3 1.3 0 0 1-1.3 1.3h-5.2v-6.2h-5v6.2H4.3A1.3 1.3 0 0 1 3 19.7z" fill="currentColor" /></svg>
+    </button>
+    <button class="rail-btn" id="railSecurity" title="Security review" aria-label="Security review">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.7-3.1 7.7-8 9.5-4.9-1.8-8-4.8-8-9.5V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+    </button>
+    <button class="rail-btn" title="Automations">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.2 2" /></svg>
+    </button>
+    <button class="rail-btn" title="Plugins">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 1 0 21 15" /><path d="M20 5v6h-6M12 8v4l2.5 1.5" /></svg>
+    </button>
+    <button class="rail-btn" title="More">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" fill="currentColor" /><circle cx="12" cy="12" r="1" fill="currentColor" /><circle cx="19" cy="12" r="1" fill="currentColor" /></svg>
+    </button>
+    <span class="rail-spacer"></span>
+    <button class="rail-btn" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2-.5 2.1a8 8 0 0 0-1.8.8L5.8 3.8 3.7 5.9 4.8 7.8a8 8 0 0 0-.8 1.8L2 10v3l2.1.5a8 8 0 0 0 .8 1.8l-1.1 1.9 2.1 2.1 1.9-1.1a8 8 0 0 0 1.8.8L10 21h3l.5-2.1a8 8 0 0 0 1.8-.8l1.9 1.1 2.1-2.1-1.1-1.9a8 8 0 0 0 .8-1.8L21 13v-3l-2.1-.5a8 8 0 0 0-.8-1.8l1.1-1.9-2.1-2.1-1.9 1.1a8 8 0 0 0-1.8-.8L13 2z" /><circle cx="11.5" cy="11.5" r="3" /></svg>
+    </button>
+  </nav>
+  <aside class="sidebar open" id="chatSidebar">
+    <div class="sidebar-top">
+      <div class="brand-lockup">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M9 3.5h6"/><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M8.5 12h.01M15.5 12h.01M9 16h6"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand" id="brandName">Local Agent</span>
+          <span class="brand-caption">Your local assistant</span>
+        </span>
+      </div>
+    </div>
+    <button id="newChat" class="new-chat">+ New chat</button>
+    <button id="sidebarSecurity" class="sidebar-nav-btn" type="button" aria-label="Open local security review" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.7-3.1 7.7-8 9.5-4.9-1.8-8-4.8-8-9.5V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+      <span>Security review</span>
+    </button>
+    <div class="history-label">Recent chats</div>
+    <div id="history" class="history"></div>
+    <div class="sidebar-footer">Private, on-device workspace</div>
+  </aside>
+
+  <section id="securityPanel" class="security-panel security-view-hidden" aria-labelledby="securityTitle">
+    <header class="security-header">
+      <div>
+        <h1 id="securityTitle">Local security review</h1>
+        <p>Read-only inventory of security status and common persistence/network indicators.</p>
+      </div>
+      <div class="security-actions">
+        <button type="button" id="refreshSecurityAudit">Refresh review</button>
+        <button type="button" id="startSecurityQuickScan" class="security-scan-button">Run Defender quick scan</button>
+      </div>
+    </header>
+    <p class="security-disclaimer">This review is not a malware verdict. It cannot prove the PC is clean or inspect firmware implants. Lists are capped at 50 items per category.</p>
+    <p id="securityStatus" class="security-status" role="status">Select Refresh review to collect local status.</p>
+    <div id="securityErrors" class="security-errors" role="alert" hidden></div>
+    <div id="securityCards" class="security-cards"></div>
+  </section>
+
+  <section class="chat-pane" id="chatPane">
+    <div class="chat-header">
+      <button type="button" id="agentGuideToggle" class="header-icon-btn guide-toggle" aria-label="How to ask the local agent">How to ask</button>
+      <button type="button" id="outputsPanelToggle" class="outputs-panel-toggle" title="Toggle pinned summary" aria-label="Toggle pinned summary" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+      </button>
+      <button type="button" id="webPaneToggle" class="header-icon-btn panel-toggle-btn" title="Toggle right panel" aria-label="Toggle right panel" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5" /><path d="M10 3v10" /></svg>
+      </button>
+    </div>
+    <section id="outputsCard" class="outputs-card collapsed" aria-label="Output files" aria-hidden="true">
+      <div class="outputs-heading">
+        <span>Outputs</span>
+        <button type="button" id="outputsMenuToggle" title="Create or open a file" aria-label="Create or open a file" aria-expanded="false">+</button>
+      </div>
+      <div id="outputsMenu" class="outputs-menu hidden">
+        <button type="button" id="createDocument"><span aria-hidden="true">▤</span> Create document</button>
+        <button type="button" id="createSpreadsheet"><span aria-hidden="true">▦</span> Create spreadsheet</button>
+        <div class="outputs-menu-divider"></div>
+        <button type="button" id="openDocument"><span aria-hidden="true">▤</span> Open Word document</button>
+        <button type="button" id="openSpreadsheet"><span aria-hidden="true">▦</span> Open spreadsheet</button>
+      </div>
+      <div id="outputsList" class="outputs-list"><span class="outputs-empty">Create an output</span></div>
+    </section>
+    <div id="messages" class="messages">
+      <div class="empty entering">
+        <div class="empty-logo-wrap">
+          <img class="empty-logo" src="assets/local-agent-robot.gif" alt="" aria-hidden="true" />
+        </div>
+        <div class="empty-text">Hello there</div>
+        <div class="empty-subtitle">What can I help you with today?</div>
+        <div class="empty-bubbles" aria-hidden="true">
+          <span class="empty-bubble"></span><span class="empty-bubble"></span><span class="empty-bubble"></span>
+          <span class="empty-bubble"></span><span class="empty-bubble"></span><span class="empty-bubble"></span>
+          <span class="empty-bubble"></span>
+        </div>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <div id="imageChip" class="image-chip hidden"></div>
+      <form id="composer" class="composer-card">
+        <textarea id="input" rows="2" placeholder="Do anything"></textarea>
+        <div id="slashMenu" class="slash-menu hidden">
+          <button type="button" id="seeBackgroundCommand">
+            <strong>/see_background</strong>
+            <span>Open the animated background</span>
+          </button>
+        </div>
+        <div class="composer-row composer-bar">
+          <div class="attachment-menu-wrap">
+            <button type="button" id="attachBtn" class="plus-btn" title="Attach a file, add an image URL, or browse prompts" aria-label="Open attachment menu" aria-haspopup="menu" aria-expanded="false">+</button>
+      <div id="attachmentMenu" class="mode-menu attachment-menu hidden" role="menu" aria-label="Add to chat">
+        <button type="button" id="attachFileAction" role="menuitem" class="menu-row menu-divider"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="menu-label">Add files</span><svg class="menu-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" id="reasoningEffortBtn" class="menu-row reasoning-menu-row" role="menuitem" aria-label="Reasoning effort: Default" aria-expanded="false" aria-controls="reasoningEffortOptions" title="Choose reasoning effort"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span class="menu-label">Reasoning</span><span id="reasoningEffortValue" class="menu-value">Default</span><svg class="menu-chevron reasoning-menu-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <div id="reasoningEffortOptions" class="reasoning-options hidden" role="group" aria-label="Reasoning effort">
+          <p id="reasoningEffortNote" class="reasoning-note hidden"></p>
+          <div id="reasoningEffortChoices" class="reasoning-effort-choices">
+            <button type="button" data-reasoning-effort="default" aria-pressed="true">Default</button>
+            <button type="button" data-reasoning-effort="low" aria-pressed="false">Low</button>
+            <button type="button" data-reasoning-effort="medium" aria-pressed="false">Medium</button>
+            <button type="button" data-reasoning-effort="high" aria-pressed="false">High</button>
+          </div>
+        </div>
+        <button type="button" id="systemMessageAction" role="menuitem" class="menu-row"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="menu-label">System Message</span></button>
+        <button type="button" id="toolsAction" role="menuitem" class="menu-row menu-tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.7 6.3 3 3L8 19l-4 1 1-4z"/><path d="m6 6 4 4M3 3l3 3M16 3l5 5"/></svg><span class="menu-label">Tools</span><svg class="menu-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" id="mcpServersAction" role="menuitem" class="menu-row"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.6-9.2 9.2a5 5 0 0 1-7-7l9.2-9.2a3.5 3.5 0 0 1 5 5l-9.2 9.2a2 2 0 0 1-3-3l8.5-8.5"/></svg><span class="menu-label">MCP Servers</span><svg class="menu-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" id="mcpResourcesAction" role="menuitem" class="menu-row"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="menu-label">MCP Resources</span></button>
+        <button type="button" id="imageUrlAction" role="menuitem" class="menu-row menu-hidden-action">Image from URL</button>
+        <button type="button" id="promptsAction" role="menuitem" class="menu-row menu-hidden-action">Browse prompts.chat</button>
+      </div>
+            </div>
+          <input type="file" id="imageInput" accept="image/*,.docx,.pdf" hidden />
+          <div class="mode-wrap">
+            <button id="modeBtn" type="button" class="permission-pill" title="Change permissions" aria-label="Change permissions: Ask for approval" aria-haspopup="true" aria-expanded="false" data-mode="ask">
+              <svg class="permission-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13.5 3.6v3.8c0 3-2 5.3-5.5 7.1C4.5 12.7 2.5 10.4 2.5 7.4V3.6z"/><path d="M8 4.5v3.2m0 2v.1"/></svg>
+              <span id="modeLabel">Ask for approval</span>
+            </button>
+            <div id="modeMenu" class="mode-menu permission-menu hidden" role="menu" aria-label="Permission mode">
+              <div class="permission-menu-header">
+                <span>How should the agent's actions be approved?</span>
+                <button id="modeHelpToggle" class="mode-menu-learn-more" type="button" aria-expanded="false" aria-controls="modeHelp">Learn more</button>
+              </div>
+              <p id="modeHelp" class="permission-menu-help" hidden>Ask for approval pauses before changes. Approve for me allows routine actions but still asks before risky ones. Full access lets the agent use enabled tools without asking first.</p>
+              <button type="button" data-mode="ask" role="menuitemradio" aria-checked="true">
+                <svg class="mode-option-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 7.3V4.7a1 1 0 0 1 2 0v2.1-3a1 1 0 0 1 2 0v3-2.1a1 1 0 0 1 2 0v2.1-.8a1 1 0 0 1 2 0v3.2c0 2.3-1.6 4-3.8 4H8.2c-1.4 0-2.3-.6-3-1.7L3.4 9.2a1 1 0 0 1 1.5-1.3z"/></svg>
+                <span class="mode-option-copy"><b>Ask for approval</b><span>Ask before file edits, commands, or website changes</span></span>
+                <svg class="mode-option-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6"/></svg>
+              </button>
+              <button type="button" data-mode="auto" role="menuitemradio" aria-checked="false">
+                <svg class="mode-option-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13.5 3.6v3.8c0 3-2 5.3-5.5 7.1C4.5 12.7 2.5 10.4 2.5 7.4V3.6z"/><path d="m5.5 8 1.7 1.7 3.4-3.4"/></svg>
+                <span class="mode-option-copy"><b>Approve for me</b><span>Only ask for actions detected as potentially unsafe</span></span>
+                <svg class="mode-option-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6"/></svg>
+              </button>
+              <button type="button" data-mode="full" role="menuitemradio" aria-checked="false">
+                <svg class="mode-option-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13.5 3.6v3.8c0 3-2 5.3-5.5 7.1C4.5 12.7 2.5 10.4 2.5 7.4V3.6z"/><path d="M8 4.5v3.2m0 2v.1"/></svg>
+                <span class="mode-option-copy"><b>Full access</b><span>Unrestricted access to the internet and any file on your computer</span></span>
+                <svg class="mode-option-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <span class="spacer"></span>
+          <div class="model-wrap">
+            <button id="modelBtn" type="button" class="model-pill" title="Choose AI model" aria-haspopup="true" aria-expanded="false">
+              <svg class="model-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 9 5.1v8.2l-9 5.1-9-5.1V7.9z"/><path d="m3.5 8.2 8.5 4.9 8.5-4.9M12 13.1v7.7"/></svg>
+              <span id="modelLabel">Auto</span>
+              <span id="modelProvider" class="model-chip">Auto</span>
+              <span id="modelScope" class="model-chip model-chip-muted" hidden></span>
+              <span class="model-chevron" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="m3.25 4.5 2.75 2.75 2.75-2.75"/></svg></span>
+            </button>
+            <div id="modelMenu" class="mode-menu model-menu hidden"></div>
+          </div>
+          <button id="send" type="submit" class="send-btn" title="Send" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5"/></svg>
+          </button>
+          <button id="stop" type="button" class="send-btn stop-btn hidden" title="Stop agent" aria-label="Stop agent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+<dialog id="systemMessageDialog" class="prompts-dialog"><h2>System message</h2><p>Instructions the assistant follows in every chat.</p><textarea id="systemMessageInput" rows="8" style="width:100%"></textarea><div class="dialog-actions"><button type="button" id="cancelSystemMessage">Cancel</button><button type="button" id="saveSystemMessage">Save</button></div><p id="systemMessageStatus"></p></dialog>
+  </section>
+  <div id="splitter" class="splitter" title="Drag to resize"></div>
+  <section class="web-pane collapsed" id="webPane">
+    <div class="panel-mode-bar">
+      <div class="panel-mode-tabs" role="tablist" aria-label="Right panel">
+        <button type="button" id="showWebPanel" class="panel-mode-button active" role="tab" aria-selected="true">Live web</button>
+        <button type="button" id="showDocumentsPanel" class="panel-mode-button" role="tab" aria-selected="false">Documents</button>
+      </div>
+    </div>
+    <div id="webPanelContent" class="panel-content">
+      <div id="tabs" class="tabs">
+        <button id="addTab" class="tab-add" title="New tab">+</button>
+      </div>
+      <div class="agent-toggle-bar">
+        <span class="agent-toggle-label">Agent only</span>
+        <label class="switch">
+          <input type="checkbox" id="agentOnly" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="web-toolbar">
+        <button id="back" title="Back">&#8592;</button>
+        <button id="forward" title="Forward">&#8594;</button>
+        <button id="reload" title="Reload">&#8635;</button>
+        <form id="urlForm" class="url-form">
+          <input id="url" type="text" placeholder="Type a site, e.g. youtube.com, or search" />
+        </form>
+      </div>
+      <div id="webArea" class="web-area">
+        <div id="agentPointer" class="agent-pointer hidden">
+          <svg viewBox="0 0 24 24"><path d="M3 2 L3 19 L8 14 L11 21 L14 20 L11 13 L18 13 Z" fill="#ffffff" stroke="#1a4fa8" stroke-width="1.4"/></svg>
+          <span class="agent-pointer-label">Agent</span>
+        </div>
+        <div id="agentCursor" class="agent-cursor hidden">
+          <svg viewBox="0 0 24 24"><path d="M3 2 L3 19 L8 14 L11 21 L14 20 L11 13 L18 13 Z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/></svg>
+        </div>
+        <div id="webEmpty" class="web-empty">
+          <div class="web-empty-title">Live web</div>
+          <div class="web-empty-sub">Type a site like youtube.com above, or pick one below.</div>
+          <div class="web-links">
+            <button data-url="https://youtube.com">YouTube</button>
+            <button data-url="https://docs.docker.com">Docker Docs</button>
+            <button data-url="https://github.com">GitHub</button>
+            <button data-url="https://developer.mozilla.org">MDN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="documentPanelContent" class="document-panel-content hidden" aria-label="Document editor">
+      <section id="wordEditorWorkspace" class="output-workspace">
+        <div class="document-toolbar">
+          <input id="documentTitle" class="document-title" type="text" value="Untitled document" aria-label="Document title" />
+          <button type="button" id="editAttachmentCopy" class="document-action hidden">Edit a copy</button>
+          <button type="button" id="saveDocument" class="document-action">Save</button>
+          <button type="button" id="saveAsDocument" class="document-action">Save as</button>
+        </div>
+        <div class="document-ribbon">
+          <div class="document-ribbon-tabs" role="tablist" aria-label="Document tools">
+            <button type="button" class="active" data-ribbon-tab="home" role="tab" aria-selected="true">Home</button>
+            <button type="button" data-ribbon-tab="insert" role="tab" aria-selected="false">Insert</button>
+          </div>
+          <div id="homeRibbon" class="document-format-toolbar" role="toolbar" aria-label="Home formatting">
+            <select id="documentFont" title="Font family" aria-label="Font family">
+              <option value="Aptos">Aptos</option>
+              <option value="Arial">Arial</option>
+              <option value="Cambria">Cambria</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Times New Roman">Times New Roman</option>
+            </select>
+            <select id="documentFontSize" title="Font size" aria-label="Font size">
+              <option value="3">12</option>
+              <option value="2">10</option>
+              <option value="4">14</option>
+              <option value="5">18</option>
+              <option value="6">24</option>
+              <option value="7">36</option>
+            </select>
+            <span class="ribbon-divider"></span>
+            <button type="button" data-command="bold" title="Bold"><b>B</b></button>
+            <button type="button" data-command="italic" title="Italic"><i>I</i></button>
+            <button type="button" data-command="underline" title="Underline"><u>U</u></button>
+            <span class="ribbon-divider"></span>
+            <button type="button" data-command="justifyLeft" title="Align left">☰</button>
+            <button type="button" data-command="justifyCenter" title="Center">≡</button>
+            <button type="button" data-command="justifyRight" title="Align right">☷</button>
+            <button type="button" data-command="insertUnorderedList" title="Bulleted list">• List</button>
+            <button type="button" data-command="insertOrderedList" title="Numbered list">1. List</button>
+            <select id="documentBlockStyle" title="Paragraph style" aria-label="Paragraph style">
+              <option value="p">Normal</option>
+              <option value="h1">Heading 1</option>
+              <option value="h2">Heading 2</option>
+              <option value="h3">Heading 3</option>
+            </select>
+          </div>
+          <div id="insertRibbon" class="document-format-toolbar hidden" role="toolbar" aria-label="Insert">
+            <button type="button" id="insertDocumentImage">Picture</button>
+            <button type="button" id="insertDocumentTable">Table</button>
+            <input type="file" id="documentImageInput" accept="image/png,image/jpeg,image/gif,image/bmp" hidden />
+          </div>
+        </div>
+        <div id="documentViewport" class="document-viewport">
+          <div class="document-view-controls" role="toolbar" aria-label="Document zoom controls">
+            <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+            <span id="zoomLevel">100%</span>
+            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+            <button type="button" id="fitDocumentWidth">Fit width</button>
+          </div>
+          <div id="documentEditor" class="document-editor" contenteditable="true" spellcheck="true" aria-label="Document contents"></div>
+          <div id="docxPreview" class="docx-preview hidden" aria-label="Word document preview"></div>
+        </div>
+        <div class="document-statusbar">
+          <span id="documentStatus" role="status">Open or create a document to start editing.</span>
+          <span class="document-page-count">Page view</span>
+        </div>
+      </section>
+      <section id="spreadsheetWorkspace" class="spreadsheet-workspace hidden" aria-label="Spreadsheet editor">
+        <div class="document-toolbar">
+          <input id="spreadsheetTitle" class="document-title" type="text" value="Untitled spreadsheet" aria-label="Spreadsheet title" />
+          <button type="button" id="addSpreadsheetRow" class="document-action">Add row</button>
+          <button type="button" id="addSpreadsheetColumn" class="document-action">Add column</button>
+          <button type="button" id="saveSpreadsheet" class="document-action">Save</button>
+          <button type="button" id="saveSpreadsheetAs" class="document-action">Save as</button>
+        </div>
+        <div class="spreadsheet-grid-wrap">
+          <table id="spreadsheetGrid" class="spreadsheet-grid" aria-label="Spreadsheet cells"></table>
+        </div>
+        <div class="document-statusbar">
+          <span id="spreadsheetStatus" role="status">Create or open a spreadsheet to start editing.</span>
+          <span class="spreadsheet-selection">Cell editing</span>
+        </div>
+      </section>
+    </section>
+  </section>
+</div>
+<dialog id="fullAccessDialog" class="full-access-dialog" aria-labelledby="fullAccessTitle" aria-describedby="fullAccessDescription">
+  <h2 id="fullAccessTitle">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 14.2 13H1.8z"/><path d="M8 5.2v3.5m0 2v.1"/></svg>
+    Turn on Full Access?
+  </h2>
+  <p id="fullAccessDescription">Full Access lets the agent use enabled tools without asking you to approve each action. It may:</p>
+  <div class="full-access-capabilities">
+    <div class="full-access-capability">
+      <svg class="files-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5a2 2 0 0 1 2-2h4l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M2.8 8h14.4"/></svg>
+      <span><b>Files and folders</b><small>Read and edit files using enabled tools</small></span>
+    </div>
+    <div class="full-access-capability">
+      <svg class="terminal-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="m5.5 7 2.5 2-2.5 2m4 0h4"/></svg>
+      <span><b>Terminal commands</b><small>Run commands, which may change your system</small></span>
+    </div>
+    <div class="full-access-capability">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5" rx="6.5" ry="2.5"/><path d="M3.5 5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5m-13 5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5"/></svg>
+      <span><b>Docker and Kubernetes</b><small>Manage local containers, volumes, and Minikube resources</small></span>
+    </div>
+    <div class="full-access-capability">
+      <svg class="internet-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.8 10h14.4M10 2.5a11 11 0 0 1 0 15M10 2.5a11 11 0 0 0 0 15"/></svg>
+      <span><b>Internet and connected apps</b><small>Access websites and interact with enabled apps</small></span>
+    </div>
+  </div>
+  <p class="full-access-warning">Full Access can expose sensitive information or cause unwanted changes, including deleting containers, volumes, or cluster resources. You can switch back to approval mode at any time.</p>
+  <p id="fullAccessError" class="full-access-error" role="alert" hidden></p>
+  <div class="full-access-actions">
+    <button id="cancelFullAccess" type="button" autofocus>Cancel</button>
+    <button id="confirmFullAccess" type="button">Confirm</button>
+  </div>
+</dialog>
+<dialog id="agentGuideDialog" class="full-access-dialog agent-guide-dialog" aria-labelledby="agentGuideTitle" aria-describedby="agentGuideDescription">
+  <h2 id="agentGuideTitle">How to get better results</h2>
+  <p id="agentGuideDescription">Say what you want done, which file or page to use, and any limits. Replace the bracketed examples before sending.</p>
+  <div class="agent-guide-prompts">
+    <button type="button" data-agent-prompt="List the files inside [folder path] under Downloads. Don't open, move, or delete anything.">List files safely</button>
+    <button type="button" data-agent-prompt="Read [file name] in Downloads and summarize it in five bullet points.">Summarize a file</button>
+    <button type="button" data-agent-prompt="In [file name] under Downloads, replace the exact text &quot;[old text]&quot; with &quot;[new text]&quot;. Keep everything else unchanged.">Make a precise file edit</button>
+    <button type="button" data-agent-prompt="Open [website].">Open a website</button>
+    <button type="button" data-agent-prompt="Read this link and explain it simply, step by step. Include useful references and a relevant image or text sketch if available: [paste link]">Read a link</button>
+    <button type="button" data-agent-prompt="On the open webpage, search for [exact phrase] and summarize what you find. Don't invent another search term.">Search the open page</button>
+    <button type="button" data-agent-prompt="Rewrite the open Word document to [goal]. Preserve its meaning and leave it unsaved for my review.">Edit the open Word document</button>
+  </div>
+  <p class="agent-guide-note">File tools work from Downloads by default. File edits and commands follow your approval setting. You review and save Word-document edits yourself.</p>
+  <div class="full-access-actions">
+    <button id="closeAgentGuide" type="button">Close</button>
+  </div>
+</dialog>
+<dialog id="llamaServerDialog" class="full-access-dialog simple-dialog" aria-labelledby="llamaServerTitle">
+  <h2 id="llamaServerTitle">llama.cpp backup server</h2>
+  <p>Use a llama.cpp server running on this PC. When Auto is selected, it is tried only if Ollama cannot be reached.</p>
+  <form id="llamaServerForm">
+    <label class="dialog-label" for="llamaServerInput">Local server address</label>
+    <input id="llamaServerInput" type="url" value="http://127.0.0.1:8080" required />
+    <p class="dialog-note">Only localhost or a loopback IP address is allowed. The downloaded source does not include a built server or a model. After building llama.cpp and obtaining a GGUF model, start it with: <code>llama-server.exe --model path\to\model.gguf --host 127.0.0.1 --port 8080</code></p>
+    <p id="llamaServerStatus" class="dialog-status" role="status"></p>
+    <div class="full-access-actions">
+      <button id="cancelLlamaServer" type="button">Cancel</button>
+      <button type="submit">Save address</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="openAiKeyDialog" class="full-access-dialog simple-dialog" aria-labelledby="openAiKeyTitle">
+  <h2 id="openAiKeyTitle">ChatGPT / OpenAI API key</h2>
+  <p>Paste your OpenAI API key to use ChatGPT as a model. The key is saved only on this PC and is never shown in chats. It is also picked up from the <code>OPENAI_API_KEY</code> environment variable.</p>
+  <form id="openAiKeyForm">
+    <label class="dialog-label" for="openAiKeyInput">API key</label>
+    <input id="openAiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." />
+    <label class="dialog-label" for="openAiBaseUrlInput">API base URL <span class="dialog-optional">(leave default for OpenAI)</span></label>
+    <input id="openAiBaseUrlInput" type="url" value="https://api.openai.com" />
+    <p id="openAiKeyStatus" class="dialog-status" role="status">No key saved yet.</p>
+    <div class="full-access-actions">
+      <button id="clearOpenAiKey" type="button">Remove key</button>
+      <button id="cancelOpenAiKey" type="button">Close</button>
+      <button type="submit">Save key</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="imageUrlDialog" class="full-access-dialog simple-dialog" aria-labelledby="imageUrlTitle">
+  <h2 id="imageUrlTitle">Add an image from a URL</h2>
+  <p>Paste a direct link to a PNG, JPEG, WebP, GIF, or BMP image. The image is downloaded for the current chat (6 MB maximum).</p>
+  <form id="imageUrlForm">
+    <label class="dialog-label" for="imageUrlInput">Image URL</label>
+    <input id="imageUrlInput" type="url" placeholder="https://example.com/image.png" required />
+    <p id="imageUrlStatus" class="dialog-status" role="status"></p>
+    <div class="full-access-actions">
+      <button id="cancelImageUrl" type="button">Cancel</button>
+      <button type="submit">Add image</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="promptsDialog" class="full-access-dialog prompts-dialog" aria-labelledby="promptsTitle">
+  <h2 id="promptsTitle">Offline prompts.chat library</h2>
+  <p>Search the bundled community prompt collection. Selecting one places it in your message so you can review or edit it before sending.</p>
+  <form id="promptsSearchForm">
+    <label class="dialog-label" for="promptsSearchInput">Search by role or task</label>
+    <div class="prompts-search-row">
+      <input id="promptsSearchInput" type="search" placeholder="For example: writing, tutor, Python" autocomplete="off" />
+      <button type="submit">Search</button>
+    </div>
+    <p id="promptsStatus" class="dialog-status" role="status">Enter at least two characters to search.</p>
+    <div id="promptsResults" class="prompts-results" aria-live="polite"></div>
+    <div class="full-access-actions">
+      <button id="closePrompts" type="button">Close</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="mcpServersDialog" class="full-access-dialog simple-dialog mcp-servers-dialog" aria-labelledby="mcpServersTitle">
+  <h2 id="mcpServersTitle">MCP servers</h2>
+  <p>Connect a local stdio server or the prompts.chat remote service. Local servers run programs on this PC, so only add software you trust. Servers connect only after you click Connect; every MCP tool call asks for approval, even in Full Access mode.</p>
+  <p class="dialog-note">Local stdio command arguments are saved without encryption; do not put secrets there. Generic stdio environment variables are not supported. Tool-call arguments are limited to 6 KB. On Windows, use an executable such as <code>node.exe</code>; <code>.cmd</code> and <code>.bat</code> launchers are not supported.</p>
+  <form id="promptsChatMcpForm" class="prompts-chat-mcp-form">
+    <h3>Connect prompts.chat</h3>
+    <p class="dialog-note">Uses the official remote MCP endpoint. Public search and read tools work without a key. A key from prompts.chat/settings enables private prompts and save tools; it is encrypted on this PC and sent only when you connect.</p>
+    <label class="dialog-label" for="promptsChatMcpKey">Prompts.chat API key <span class="dialog-optional">(optional)</span></label>
+    <input id="promptsChatMcpKey" type="password" maxlength="4096" autocomplete="off" spellcheck="false" placeholder="Leave blank for public tools or to keep the saved key" />
+    <p id="promptsChatMcpStatus" class="dialog-status" role="status"></p>
+    <div class="full-access-actions">
+      <button id="clearPromptsChatMcpKey" type="button" disabled>Remove saved key</button>
+      <button type="submit">Connect prompts.chat</button>
+    </div>
+  </form>
+  <div id="mcpServerList" class="mcp-server-list" aria-live="polite"></div>
+  <form id="mcpServerForm">
+    <label class="dialog-label" for="mcpServerName">Server name</label>
+    <input id="mcpServerName" type="text" maxlength="80" autocomplete="off" required />
+    <label class="dialog-label" for="mcpServerCommand">Executable command</label>
+    <input id="mcpServerCommand" type="text" maxlength="2048" placeholder="node.exe" autocomplete="off" spellcheck="false" required />
+    <label class="dialog-label" for="mcpServerArgs">Arguments <span class="dialog-optional">(one per line)</span></label>
+    <textarea id="mcpServerArgs" rows="3" maxlength="8192" autocomplete="off" spellcheck="false"></textarea>
+    <label class="dialog-label" for="mcpServerCwd">Working directory <span class="dialog-optional">(optional)</span></label>
+    <input id="mcpServerCwd" type="text" maxlength="2048" placeholder="C:\path\to\server" autocomplete="off" spellcheck="false" />
+    <p id="mcpServersStatus" class="dialog-status" role="status"></p>
+    <div class="full-access-actions">
+      <button id="closeMcpServers" type="button">Close</button>
+      <button type="submit">Add server</button>
+    </div>
+  </form>
+</dialog>
+<span id="modeStatus" class="sr-only" aria-live="polite"></span>
+<script src="../node_modules/jszip/dist/jszip.min.js"></script>
+<script src="../node_modules/docx-preview/dist/docx-preview.min.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

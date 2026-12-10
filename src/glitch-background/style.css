@@ -1,0 +1,130 @@
+:root {
+  color-scheme: dark;
+  --red: #d3342b;
+  --cyan: #5ff0e4;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #070908; }
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 48% 43%, rgba(32, 46, 37, 0.28), transparent 62%),
+    linear-gradient(160deg, #101510, #070908 68%);
+  transition: transform 90ms steps(2, end);
+}
+
+.bg-layer::before,
+.bg-layer::after,
+.noise,
+.scanlines,
+.tracking,
+.vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bg-layer::before {
+  content: "";
+  opacity: 0.13;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(127, 170, 140, 0.035) 80px),
+    repeating-linear-gradient(0deg, transparent 0 79px, rgba(127, 170, 140, 0.03) 80px);
+  transition: transform 90ms steps(2, end), opacity 90ms linear;
+}
+
+.bg-layer::after {
+  content: "";
+  z-index: 5;
+  opacity: 0;
+  background:
+    linear-gradient(to bottom, transparent 0 38%, rgba(211, 52, 43, 0.18) 38.2% 39.2%, transparent 39.5% 100%),
+    linear-gradient(to bottom, transparent 0 61%, rgba(95, 240, 228, 0.16) 61.2% 62%, transparent 62.3% 100%);
+  mix-blend-mode: screen;
+  transition: opacity 70ms linear, transform 70ms steps(2, end);
+}
+
+.noise {
+  z-index: 1;
+  opacity: 0.055;
+  mix-blend-mode: screen;
+  image-rendering: pixelated;
+}
+
+.scanlines {
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    transparent 4px
+  );
+}
+
+.tracking {
+  z-index: 3;
+  inset: auto 0 auto;
+  top: -12%;
+  height: 10%;
+  background: linear-gradient(to bottom, transparent, rgba(220, 255, 235, 0.075), transparent);
+  filter: blur(1px);
+  animation: tracking 9s linear infinite;
+}
+
+.vignette {
+  z-index: 4;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.hud {
+  position: absolute;
+  z-index: 6;
+  color: #e8f2ea;
+  font: 600 clamp(8px, 1vw, 12px)/1.2 Consolas, monospace;
+  letter-spacing: 1.5px;
+  text-shadow: 2px 0 rgba(255, 61, 110, 0.55), -2px 0 rgba(95, 240, 228, 0.45);
+  pointer-events: none;
+}
+
+.hud-tl { top: 46px; left: 60px; display: flex; align-items: center; gap: 9px; }
+.hud-tr { top: 46px; right: 24px; }
+.hud-bl { bottom: 24px; left: 60px; }
+.hud-br { right: 24px; bottom: 24px; }
+.signal-bars { margin-left: 8px; letter-spacing: 2px; }
+
+.rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 9px var(--red);
+  animation: blink 1.4s steps(1) infinite;
+}
+
+@keyframes tracking {
+  from { top: -12%; }
+  to { top: 112%; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+body.glitch .bg-layer { transform: translateX(3px); }
+body.glitch .bg-layer::before { opacity: 0.25; transform: translateX(-5px); }
+body.glitch .bg-layer::after { opacity: 0.85; transform: translateX(4px); }
+body.glitch .hud { transform: translateX(-3px); }
+body.idle-mode .noise { opacity: 0.085; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tracking { animation: none; }
+  .rec-dot { animation: none; }
+  .bg-layer, .bg-layer::before, .bg-layer::after { transition: none; }
+}

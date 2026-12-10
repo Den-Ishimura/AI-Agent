@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your name - LocalAI beta 1.0.0</title>
+  <link rel="stylesheet" href="/login.css">
+  <script defer src="/login.js"></script>
+</head>
+
+<body>
+  <main class="login-card">
+    <div class="login-logo-wrap">
+      <img class="login-logo" src="/login-logo.gif" alt="" aria-hidden="true">
+    </div>
+    <h1 class="login-title">What should I call you?</h1>
+    <p class="login-subtitle">Optional. Your name is saved on this PC so you are not asked again. No password or account needed.</p>
+
+    <form id="loginForm" class="login-form" novalidate>
+      <label class="login-label" for="loginName">Name</label>
+      <input id="loginName" name="name" class="login-input" type="text" autocomplete="username" placeholder="Your name"
+        maxlength="80" required>
+
+      <label class="login-remember">
+        <input id="loginRemember" name="remember" type="checkbox">
+        <span>Keep me signed in on this PC</span>
+      </label>
+
+      <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+
+      <button id="loginSubmit" class="login-button" type="submit">Save name and continue</button>
+      <button id="skipName" class="login-skip" type="button">Skip</button>
+    </form>
+
+    <p class="login-note">Your session is saved locally on this computer only. Nothing is sent to the internet.</p>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; base-uri 'self'; object-src 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="ov"></canvas>
+
+  <div id="top">
+    <div class="tab main">SEQUENCE.UP &gt; <b>LOG [1]</b><small>SPLIT.EXP<br>DATA.LOG</small></div>
+    <div class="ham">☰</div>
+    <div class="tab">DATA.SCAN &gt; <b>LOG [2]</b></div>
+    <div class="tab">REC.LOG &gt; <b>LOG [2]</b></div>
+    <div class="tab">DATABASE &gt; <b>LOG [5]</b></div>
+    <div class="sp"></div>
+    <span class="ic">⤧</span><span class="ic">⊞</span><span class="ic">◎</span><span class="ic">⌖</span><span class="ic">↩</span><span class="ic">↪</span><span class="ic">⤶</span><span class="ic">⋯</span>
+    <div class="search mono">⌕ _</div>
+    <span class="ic">⊠</span>
+  </div>
+  <div id="topline"><i></i></div>
+
+  <div id="head">
+    <div id="title">MTOX-2</div>
+    <div class="rnbar mono"><i>✕</i>RN 001284</div>
+    <div class="rnbar mono"><i>✕</i>RN 001284</div>
+    <div id="goldline"></div>
+  </div>
+  <div id="ctrl" class="mono">SOURCE: <span class="f" style="width:160px">Image Ref 1: bnmrf009 ▾</span>
+    <span class="ic">⤧</span><span class="ic">⊞</span><span class="ic">⊟</span><span class="ic" style="border-color:#5b6b80">▦</span>
+    &nbsp;&nbsp;LAT: <span class="f">535.32</span> LONG: <span class="f">298.12</span> <span class="f">06</span><span class="f">04</span> <span class="ic">⊟</span>
+  </div>
+
+  <div id="seq">SEQUENCE #5-0521-A1 <span>↘</span></div>
+  <div id="list" class="mono"></div>
+
+  <div id="stats">
+    <div class="mini" style="top:0"><small>OB-6<br>R:11</small><b class="j" data-b="35.4">35.4</b><span class="ar">↓</span></div>
+    <div class="mini" style="top:52px"><small>XC-8<br>R:21</small><b class="j" data-b="88.1">88.1</b><span class="ar">↓</span></div>
+    <div class="stat hl" style="top:0">
+      <div class="h">RD-2</div><span class="ar">↓</span>
+      <div class="v" id="vRD">63.3%</div>
+      <div class="seg" id="sRD"></div>
+    </div>
+    <div class="stat" style="top:120px">
+      <div class="h">DC-B</div><span class="ar">↓</span>
+      <div class="v" id="vDC">33.5%</div>
+      <div class="seg" id="sDC"></div>
+    </div>
+    <div class="stat" style="top:224px">
+      <div class="h">DN-K</div><span class="ar">↓</span>
+      <div class="v" id="vDN">55.3%</div>
+      <div class="seg" id="sDN"></div>
+    </div>
+  </div>
+
+  <div id="bl">
+    <div id="sl" class="mono"><span>SL</span><span style="color:#aeb9c6">87</span><span>MN</span></div>
+    <div class="pb" style="top:52px"><i id="pb1" style="width:81.9%"></i></div>
+    <div class="pb" style="top:66px;background:transparent"><i id="pb2" style="width:92.3%;background:#b8c4d2"></i></div>
+    <div class="pbv mono" style="top:43px" id="pv1">81.9 %</div>
+    <div class="pbv mono" style="top:59px" id="pv2">92.3 %</div>
+    <div id="seqtt">SEQ 0921: TTAC</div>
+    <div id="logf">LOG.FILE #: 03914-R</div>
+  </div>
+
+  <div id="bottom"></div>
+
+  <div id="done">
+    <div class="box">
+      <span class="cn a"></span><span class="cn b"></span><span class="cn c"></span><span class="cn d"></span>
+      <div class="k mono">SEQUENCE #5-0521-A1 // BUILD STATUS</div>
+      <h1 id="doneT"></h1>
+      <div class="rule"></div>
+      <div class="meta mono">
+        <span>INTEGRITY<b>100.0 %</b></span>
+        <span>NODES LINKED<b id="mNodes">0</b></span>
+        <span>BUILD TIME<b id="mTime">00:00.0</b></span>
+        <span>LOG.FILE<b>03914-R</b></span>
+        <span class="r" id="again">[ R ] REBUILD</span>
+      </div>
+    </div>
+  </div>
+  <div id="fs" class="mono">[ F ] FULLSCREEN</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../node_modules/three/build/three.module.js",
+        "three/addons/": "../../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

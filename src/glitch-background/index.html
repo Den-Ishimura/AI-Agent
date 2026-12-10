@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analog glitch background</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <canvas class="noise"></canvas>
+    <div class="scanlines"></div>
+    <div class="tracking"></div>
+    <div class="vignette"></div>
+  </div>
+  <div class="hud hud-tl" aria-hidden="true"><span class="rec-dot"></span> REC</div>
+  <div class="hud hud-tr" id="hudDate" aria-hidden="true">LUN 29 NOV 1993</div>
+  <div class="hud hud-bl" aria-hidden="true">SP <span id="hudTime">00:00:00</span></div>
+  <div class="hud hud-br" aria-hidden="true">CH 03 <span class="signal-bars">▮▮▮▯▯</span></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+permissions:
+  allow:
+    - "read_*"
+    - "list_directory"
+    - "directory_tree"
+    - "search_files_content"
+
+agents:
+  root:
+    model: dmr/ai/qwen2.5
+    description: Local coding agent that can read files and run shell commands
+    instruction: |
+      You are a helpful local coding agent. You can read and write files and run
+      shell commands on the user's machine. Only act inside the working directory
+      unless the user explicitly asks otherwise. Be concise. When asked to count
+      items, use list_directory and count the entries carefully.
+    toolsets:
+      - type: filesystem
+      - type: shell
